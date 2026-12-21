@@ -1,0 +1,8 @@
+{
+  "name": "Shangla Model High School — SMS System",
+  "description": "Client-side School Management System for Shangla Model High School featuring Teacher Staff Room, read-only Student Portal, auto-graded Results, Monthly Fees Slips, and 1-Click Bulk WhatsApp Letters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-school-bg: #F4F6F4;
+  --color-school-surface: #FFFFFF;
+  --color-school-subtle: #EDF1EE;
+  --color-school-border: #DCE3DF;
+  --color-school-ink: #17211E;
+  --color-school-muted: #52635D;
+  --color-school-emerald: #155E4B;
+  --color-school-emerald-hover: #0F4738;
+  --color-school-emerald-soft: #E8F2EE;
+  --color-school-gold: #A67C2E;
+  --color-school-gold-soft: #F7F1E3;
+  --color-whatsapp: #128C7E;
+  --color-whatsapp-dark: #075E54;
+  --color-whatsapp-bg: #EFEAE2;
+  --color-whatsapp-bubble: #D9FDD3;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #155E4B;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Smooth Color Wave hover/press effect for compact Class Cards */
+.class-card-wave {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.class-card-wave::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    120deg,
+    rgba(21, 94, 75, 0) 0%,
+    rgba(21, 94, 75, 0.08) 42%,
+    rgba(166, 124, 46, 0.14) 55%,
+    rgba(21, 94, 75, 0) 100%
+  );
+  transform: translateX(-115%);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.class-card-wave:hover {
+  transform: translateY(-2px);
+  border-color: #155E4B;
+  box-shadow: 0 8px 22px -12px rgba(21, 94, 75, 0.28);
+}
+
+.class-card-wave:hover::before {
+  transform: translateX(115%);
+}
+
+.class-card-wave:active {
+  transform: translateY(0) scale(0.985);
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .class-card-wave::before {
+    display: none;
+  }
+}
